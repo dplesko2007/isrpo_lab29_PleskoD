@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:5223
+
+###
+GET {{baseUrl}}/api/tasks
+
+### получить только выполненные задачи
+GET{{baseUrl}}/api/tasks?completed=true
+
+###
+GET {{baseUrl}}/api/tasks?completed=false
+
+###
+GET {{baseUrl}}/api/tasks/1
+
+###
+GET {{baseUrl}}/api/tasks/999
+
+### POST
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+{
+  "title": "Задача из REST Client",
+  "description": "Создана через файл .http",
+  "priority": "High"
+}
+
+### Попытка создать задачу без заголовка (ожидаем 400)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Описание без заголовка",
+  "priority": "Normal"
+}
+
+### PATCH
+PATCH {{baseUrl}}/api/tasks/2/complete
+
+### PUT
+PUT {{baseUrl}}/api/tasks/1
+Content-Type: application/json
+{
+    "title": "Изучить ASP.NET Core (обновлено)",
+    "description": "Контроллеры, маршруты, DTO",
+    "isCompleted": true,
+    "priority": "High"
+}
+
+### DELETE
+DELETE {{baseUrl}}/api/tasks/4

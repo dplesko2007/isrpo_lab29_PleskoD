@@ -34,7 +34,7 @@ public class TasksController : ControllerBase {
             result = result.Where(t => t.IsCompleted == completed.Value);
         return Ok(result);
     }
-    [HttpPut("{id}")]
+    [HttpGet("{id}")]
     public ActionResult<TaskItem> GetById(int id) {
         var task = _tasks.FirstOrDefault(t => t.Id == id);
         if (task is null)
